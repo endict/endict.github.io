@@ -1,0 +1,32 @@
+{
+  "name": "endict",
+  "version": "1.0.0",
+  "description": "A free, beautiful English dictionary without ads, made from the Wiktionary",
+  "author": "Florent Gallaire <fgallaire@gmail.com>",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && python3 scripts/links.py",
+    "preview": "vite preview",
+    "check": "python3 scripts/check_data.py"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.4.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.0",
+    "svelte": "5.60.1",
+    "svelthon": "1.1.1",
+    "vite": "8.3.8"
+  },
+  "dependencies": {
+    "@fontsource/fira-sans": "6.0.1",
+    "@fontsource/fira-sans-condensed": "6.0.1",
+    "@fontsource/spectral": "6.0.1",
+    "@fontsource/spectral-sc": "6.0.1"
+  }
+}

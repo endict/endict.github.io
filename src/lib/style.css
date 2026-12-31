@@ -1,0 +1,102 @@
+:root {
+    --paper: #f9f8f5;
+    --white: #ffffff;
+    --ink: #1b1a18;
+    --ink-soft: #57524a;
+    --ink-faint: #8b857b;
+    --rule: #e6e2d9;
+    --rule-strong: #d6d0c4;
+    /* The blue of a schoolchild's fountain pen */
+    --accent: #23409a;
+    --accent-soft: #4b63ab;
+    --accent-line: rgba(35, 64, 154, 0.28);
+    --accent-haze: rgba(35, 64, 154, 0.08);
+    /* Spectral for the text, its SC cut for true small capitals (the web files carry no smcp),
+       Fira Sans Condensed for headwords, numbers and phonetics (it has the IPA), Fira Sans for the rest */
+    --serif: "Spectral", Georgia, serif;
+    --small-caps: "Spectral SC", "Spectral", Georgia, serif;
+    --narrow: "Fira Sans Condensed", "Fira Sans", system-ui, sans-serif;
+    --sans: "Fira Sans", system-ui, sans-serif;
+    /* Room enough in the masthead's margins for the name beside a search box over the text column */
+    --wide: 1400px;
+    --gutter: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    /* The scrollbar's room kept on short pages too, or the centred page shifts from one to the next */
+    scrollbar-gutter: stable;
+}
+
+/* The home page's footer stays at the foot of the screen, which on a phone ends above the address bar */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    margin: 0;
+    font: 400 1.0625rem/1.55 var(--serif);
+    font-variant-numeric: oldstyle-nums;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+a {
+    color: var(--accent);
+}
+
+::selection {
+    background: rgba(35, 64, 154, 0.16);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.prose {
+    max-width: 41rem;
+    margin: 0 auto;
+}
+
+.prose h1 {
+    font: 700 clamp(2rem, 6vw, 2.8rem)/1.1 var(--sans);
+    margin: 0 0 1.2rem;
+}
+
+.prose h2 {
+    font: 600 0.82rem/1.2 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 2rem 0 0.6rem;
+}
+
+.prose p {
+    margin: 0 0 1rem;
+    hyphens: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

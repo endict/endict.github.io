@@ -1,0 +1,2 @@
+prerender = True
+trailingSlash = "always"
