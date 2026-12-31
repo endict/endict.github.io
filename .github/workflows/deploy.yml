@@ -30,6 +30,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
+      # The published size, each link counted as the copy GitHub makes of it, and the archive's
+      - name: Report the site's size
+        run: |
+          python3 -c "import os; print('published site:', sum(os.stat(os.path.join(r, n)).st_size for r, _, ns in os.walk('build') for n in ns), 'bytes')"
+          echo "archive: $(stat -c %s "$RUNNER_TEMP/artifact.tar" 2>/dev/null || echo unknown) bytes"
 
   deploy:
     needs: build
