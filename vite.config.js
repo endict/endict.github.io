@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { svelthon, python } from 'svelthon';
 
 const at = (path) => fileURLToPath(new URL(path, import.meta.url));
-// The most common words, which build.py lists: written at build with their article
-const common = JSON.parse(readFileSync(at('./prerender.json'), 'utf8'));
+// Every word, which build.py lists: written at build with its article
+const words = JSON.parse(readFileSync(at('./prerender.json'), 'utf8'));
 
 export default defineConfig({
     plugins: [
@@ -24,8 +24,8 @@ export default defineConfig({
             output: { bundleStrategy: 'single' },
             // Registered by the layout, and only once the site is installed
             serviceWorker: { register: false },
-            // The other words are left to the shared page: following links would prerender the whole dictionary
-            prerender: { crawl: false, entries: ['*', ...common] }
+            // Following links would also write the forms and variants, which the shared page sends on
+            prerender: { crawl: false, entries: ['*', ...words] }
         }),
         svelthon()
     ],

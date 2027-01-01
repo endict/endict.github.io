@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && python3 scripts/links.py",
+    "build": "vite build",
     "preview": "vite preview",
     "check": "python3 scripts/check_data.py"
   },

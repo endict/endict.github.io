@@ -30,7 +30,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: build
-      # The published size, each link counted as the copy GitHub makes of it, and the archive's
+      # The published size and the archive's
       - name: Report the site's size
         run: |
           python3 -c "import os; print('published site:', sum(os.stat(os.path.join(r, n)).st_size for r, _, ns in os.walk('build') for n in ns), 'bytes')"

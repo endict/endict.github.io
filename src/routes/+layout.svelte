@@ -48,7 +48,7 @@ def on_mount():
         </div>
         {#if not home}<div class="find"><Search /></div>{/if}
         <nav aria-label="Menu">
-            <a href="/about/" class:current={page.url.pathname.startswith("/about/")}>About</a>
+            <a href="/about-dict/" class:current={page.url.pathname.startswith("/about-dict/")}>About</a>
         </nav>
     </div>
 </header>
