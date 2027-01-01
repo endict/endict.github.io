@@ -31,9 +31,14 @@ describes the format of the data.
 
 ### Pronunciation and forms
 
-- **One British and one American transcription**, said once when they are alike, where the
-  Wiktionary lists every accent, phonemic and phonetic.
-- **A British and an American recording**, each one click away beside the transcription.
+- **The British and American transcriptions on the headword's line**, said once when they are
+  alike; the phonemic transcriptions of the other accents (Australia, Scotland, India…) on a
+  line below, those said alike sharing a label, and only when they differ from the first ones.
+- **A recording per accent**, each one click away and labelled, the British and American beside
+  their transcriptions, the others (Australia, Canada, Texas…) on the line below: a word recorded
+  only in one of them is heard too.
+- **Homophones**, linked, with the accents where they hold when they do not always
+  (“hare (cheer–chair merger)”), and not the word itself in other capitals.
 - **The forms after the headword**, as a paper dictionary gives them: a verb's four (runs,
   running, ran, run), an adjective's comparative and superlative when they are single words, a
   plural that does not only add s or es.
@@ -46,8 +51,8 @@ describes the format of the data.
 
 ### Examples
 
-- **Two examples for each sense at most**, the Wiktionary's usage examples before its
-  quotations, which it hides behind a click, and no quotation over 500 characters.
+- **Every example, in the open**: the Wiktionary's usage examples before its quotations, which it
+  hides behind a click, and no quotation over 500 characters.
 - **Quotations signed as on paper**: the author and the year, the title when there is no author,
   the paper for an unsigned article.
 - **Nothing is lost**: hovering the signature shows the full reference, without its links to

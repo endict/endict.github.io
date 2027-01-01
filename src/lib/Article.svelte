@@ -36,6 +36,23 @@ def links(words):
                      else f'<a href="{endict.href(w)}">{escape(w)}</a>' for w in words)
 
 
+# British, American or unnamed: the accents the headword's line gives, the others on a line below it
+MAIN = ("", "UK", "US")
+
+
+def main(said):
+    return [s for s in said or [] if s[0] in MAIN]
+
+
+def others(said):
+    return [s for s in said or [] if s[0] not in MAIN]
+
+
+def alike(homophones):
+    """Homophones as links, each with the accents it holds in when it does not always (« non-rhotic »)."""
+    return ", ".join(links([w]) + (f' <span class="note">({escape(note)})</span>' if note else "") for w, note in homophones)
+
+
 def emphasize(example):
     """An example with the headword's occurrences set apart, as the Wiktionary marks them."""
     text, spans = example[0], example[2]
@@ -166,15 +183,16 @@ def on_out(event):
 
     {#each entries as entry, n}
         {sound => told(n, "i")}
+        {said_alike => told(n, "ho")}
         {etymology => told(n, "e")}
         {numbered => len(entry.s) > 1}
         {marks => numbers(entry.s)}
         <section class="entry" class:numbered>
             <p class="lemma">
                 {#if many}<span class="homograph">{n + 1}.</span>{/if}<span class="headword">{word}</span>{#if entry.get("va")}{" "}<i>or</i>{" "}{#each entry.va as other, j}{", " if j else ""}<span class="headword variant">{other}</span>{/each}{/if}
-                {#each sound or [] as said}<span class="phon">{#if said[0]}<span class="accent">{said[0]}</span>{" "}{/if}{said[1]}</span>{" "}{/each}
+                {#each main(sound) as said}<span class="phon">{#if said[0]}<span class="accent">{said[0]}</span>{" "}{/if}{said[1]}</span>{" "}{/each}
                 {#if n == 0}
-                    {#each recordings as heard}
+                    {#each main(recordings) as heard}
                         <button class="play" onclick={lambda: play(heard[1])} aria-label={"Listen" + (f" ({heard[0]})" if heard[0] else "")}>
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path class="cone" d="M3 7.5 H 6 L 10 4 V 16 L 6 12.5 H 3 Z" /><path d="M13 7 Q 14.6 10 13 13 M15.5 5 Q 18.4 10 15.5 15" /></svg>{#if heard[0]}<span class="accent">{heard[0]}</span>{/if}
                         </button>
@@ -184,6 +202,18 @@ def on_out(event):
                 {#if entry.get("fm")}<span class="forms">({#each entry.fm as other, j}{", " if j else ""}<b>{other}</b>{/each})</span>{/if}
                 {#if etymology}<span class="etymology">— {#if isinstance(etymology, list)}{#each etymology as part}{#if isinstance(part, list)}<a href={endict.href(part[-1])} data-word={part[-1]}>{part[0]}</a>{:else}{part}{/if}{/each}{:else}{etymology}{/if}</span>{/if}
             </p>
+            {#if others(sound) or (n == 0 and others(recordings))}
+                <p class="accents">
+                    {#each others(sound) as said}<span class="phon"><span class="accent">{said[0]}</span>{" "}{said[1]}</span>{" "}{/each}
+                    {#if n == 0}
+                        {#each others(recordings) as heard}
+                            <button class="play" onclick={lambda: play(heard[1])} aria-label={f"Listen ({heard[0]})"}>
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path class="cone" d="M3 7.5 H 6 L 10 4 V 16 L 6 12.5 H 3 Z" /><path d="M13 7 Q 14.6 10 13 13 M15.5 5 Q 18.4 10 15.5 15" /></svg><span class="accent">{heard[0]}</span>
+                            </button>
+                        {/each}
+                    {/if}
+                </p>
+            {/if}
 
             {#each entry.s as sense, i}
                 <p class="sense" class:sub={sense.get("u") and not marks[i].isdigit()}>
@@ -202,6 +232,7 @@ def on_out(event):
                 </p>
             {/each}
 
+            {#if said_alike}<p class="tail"><span class="label">homophones</span> {@html alike(said_alike)}</p>{/if}
             {#if entry.get("sy")}<p class="tail"><span class="label">syn.</span> {@html links(entry.sy)}</p>{/if}
             {#if entry.get("an")}<p class="tail"><span class="label">ant.</span> {@html links(entry.an)}</p>{/if}
             {#if entry.get("de")}<p class="tail derived"><span class="label">derived terms</span> {@html links(entry.de)}</p>{/if}
@@ -344,7 +375,7 @@ def on_out(event):
         font-style: italic;
     }
 
-    /* UK and US before a transcription or on a recording's button, in small capitals */
+    /* The accent before a transcription or on a recording's button (UK, US, Australia…), in small capitals */
     .accent {
         font-family: var(--small-caps);
         font-size: 0.8rem;
@@ -361,6 +392,15 @@ def on_out(event):
 
     .play .accent {
         color: var(--accent);
+    }
+
+    .accents {
+        margin: -0.3rem 0 0.55rem;
+        text-align: left;
+    }
+
+    .accents .phon {
+        margin-right: 0.3rem;
     }
 
     .forms b {
@@ -462,6 +502,11 @@ def on_out(event):
     /* A word the dictionary has no article for: written, not linked, and seen to be so */
     .article :global(.unlinked) {
         color: var(--ink-soft);
+    }
+
+    .tail :global(.note) {
+        color: var(--ink-soft);
+        font-style: italic;
     }
 
     .see :global(.unlinked) {

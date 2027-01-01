@@ -30,8 +30,9 @@ needs them. `i/` sorts the headwords by their first two letters, each with the n
 file of `a/` that holds its article and its weight, which says how common it is after the
 frequencies of wordfreq. `a/` holds the articles, in alphabetical order: for each word, its
 entries, with their part of speech (`p`), their pronunciations (`i`, a list of [accent,
-transcription], the accent UK, US or empty when both are alike) and recordings on Wikimedia
-Commons (`a`, [accent, file]), the forms after the headword (`fm`: a verb's four, an
+transcription], the accent UK, US, empty when both are alike, or another region), recordings on
+Wikimedia Commons (`a`, [accent, file]) and homophones (`ho`, [word, the accents where it holds]),
+the forms after the headword (`fm`: a verb's four, an
 adjective's comparative and superlative, an irregular plural), the other spellings it names
 (`va`), the etymology (`e`, a text, or a list of pieces where each linked word is a list: the
 word as written and, if it differs, its entry) and the senses (`s`). Each sense has its
