@@ -13,6 +13,9 @@ FILES = {}
 
 def key(word):
     """A word as the search compares it: lower case, no accents, ligatures spelt out."""
+    # Nothing to strip from a plain ASCII word, 99 % of them: the builds' busiest call
+    if word.isascii():
+        return word.lower()
     text = word.lower().replace("œ", "oe").replace("æ", "ae").replace("’", "'")
     text = js.String.new(text).normalize("NFKD")
     return "".join(c for c in text if not "̀" <= c <= "ͯ")
