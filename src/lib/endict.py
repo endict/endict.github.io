@@ -111,13 +111,13 @@ INDEX = list(STATS["index"])
 NOTABLE = 3
 
 
-async def neighbour(k, word, step):
-    """The nearest word common enough for the running head, before (step -1) or after (step 1) a
-    word; not one spelt alike but for capitals or accents, which the capitals of the head would
-    show the same (cat, CAT)."""
+async def neighbour(k, place, step):
+    """The nearest word common enough for the running head, before (step -1) or after (step 1) the
+    word at this place of its index file; not one spelt alike but for capitals or accents, which the
+    capitals of the head would show the same (cat, CAT)."""
     at = INDEX.index(bucket(k, 2))
     lines = await headwords(k)
-    i = next((i for i, line in enumerate(lines) if line[0] == word), 0) + step
+    i = place + step
     while True:
         while 0 <= i < len(lines):
             if lines[i][2] >= NOTABLE and " " not in lines[i][0] and key(lines[i][0]) != k:
@@ -194,7 +194,9 @@ async def find(word, neighbours=True):
     """A word's article, or where to go instead: the headword of an inflected form, the words
     spelt alike but for accents or capitals, or nothing."""
     k = key(word)
-    alike = same(await headwords(k), k)
+    lines = await headwords(k)
+    start = first(lines, k)
+    alike = same(lines, k, start)
     exact = next((line for line in alike if line[0] == word), None)
     inflected = same(await forms(k), k)
     written = next((line for line in inflected if line[0] == word), None)
@@ -205,8 +207,9 @@ async def find(word, neighbours=True):
             return {"word": word, "entries": shard[word]}
         # A word that is also a form of another says so (saw: see)
         also = written[1] if written and len(written) == 2 else None
+        place = start + alike.index(exact)
         return {"word": word, "entries": shard[word], "also": also,
-                "before": await neighbour(k, word, -1), "after": await neighbour(k, word, 1)}
+                "before": await neighbour(k, place, -1), "after": await neighbour(k, place, 1)}
     # A form or a variant written exactly so leads to its word before the words spelt alike (colour: color)
     if written:
         return {"go": written[1], "form": written[0], "variant": written[2] if len(written) > 2 else 0}
