@@ -558,5 +558,13 @@ def on_out(event):
         .number {
             width: 0.95rem;
         }
+
+        .numbered .sub {
+            padding-left: 2.5rem;
+        }
+
+        .sub .number {
+            left: 1.1rem;
+        }
     }
 </style>
