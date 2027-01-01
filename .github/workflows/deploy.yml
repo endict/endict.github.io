@@ -4,6 +4,8 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # README, SPECS and the other notes are not part of the site: changing them alone rebuilds nothing
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
@@ -11,13 +13,13 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    # A newer push makes a build in progress useless: it stops for the newer one
+    concurrency:
+      group: pages-build
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -39,6 +41,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # A publication in progress is never cut off
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
