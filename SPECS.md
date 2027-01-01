@@ -99,7 +99,9 @@ describes the format of the data.
 - **References stuck in the text.** kaikki sometimes leaves a quotation's reference written
   before it (“1986, Maurice J. Bach, The Design of the Unix Operating System, …” then the
   quotation) or around it (“1658: If any shall doubt… — Sir Thomas Browne”): Dict parts them, so
-  the quotation is signed as the others; a reference with no quotation is dropped.
+  the quotation is signed as the others; a reference with no quotation is dropped. On a line of
+  its own, a reference only needs its year first (“2015 19 Old-Fashioned Compliments We Should
+  Bring Back” then the quotation).
 - **Bold given twice.** When kaikki marks a word in bold twice at the same place (“cat” and
   “cats”), the spans are merged, which kept the page from writing “catcats”.
 - **Unmarked variants.** A definition that only sends to another spelling without kaikki marking
