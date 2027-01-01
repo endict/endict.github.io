@@ -1,16 +1,17 @@
-# [EnDict](https://endict.github.io)
+# [Dict](https://endict.github.io)
 
 The free English dictionary, every word and every sense, from the Wiktionary.
 
 <div align="center">
-    <img src="static/img/endict-512.png" alt="EnDict logo" width="135"/>
+    <img src="static/img/dict-512.png" alt="Dict logo" width="135"/>
 </div>
 
 The site is written in Python with [Svelthon](https://svelthon.dev), Svelte components written
 in Python, and served as static files. It is the English sibling of
-[Dico](https://dico.forge.apps.education.fr), the free French dictionary.
+[Dico](https://dico.forge.apps.education.fr), the free French dictionary, and of
+[Diccio](https://diccio.github.io), the Spanish one.
 
-What EnDict adds to the Wiktionary and fixes in its extraction by kaikki is listed in
+What Dict adds to the Wiktionary and fixes in its extraction by kaikki is listed in
 [SPECS.md](SPECS.md).
 
 ## Running the site

@@ -6,11 +6,11 @@
     --ink-faint: #8b857b;
     --rule: #e6e2d9;
     --rule-strong: #d6d0c4;
-    /* The blue of a schoolchild's fountain pen */
-    --accent: #23409a;
-    --accent-soft: #4b63ab;
-    --accent-line: rgba(35, 64, 154, 0.28);
-    --accent-haze: rgba(35, 64, 154, 0.08);
+    /* British racing green, as on the logo */
+    --accent: #1a5c38;
+    --accent-soft: #437959;
+    --accent-line: rgba(26, 92, 56, 0.28);
+    --accent-haze: rgba(26, 92, 56, 0.08);
     /* Spectral for the text, its SC cut for true small capitals (the web files carry no smcp),
        Fira Sans Condensed for headwords, numbers and phonetics (it has the IPA), Fira Sans for the rest */
     --serif: "Spectral", Georgia, serif;
@@ -54,7 +54,7 @@ a {
 }
 
 ::selection {
-    background: rgba(35, 64, 154, 0.16);
+    background: rgba(26, 92, 56, 0.16);
 }
 
 :focus-visible {

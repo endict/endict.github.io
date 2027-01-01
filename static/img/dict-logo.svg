@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <!-- The masthead's logo, which every page draws from here: its outer edge takes the colour of
-       the rim variable, blue at rest and gold on hover -->
+       the rim variable, green at rest and gold on hover -->
   <defs>
     <clipPath id="field"><rect x="15" y="15" width="170" height="170" rx="15"/></clipPath>
     <g id="row" fill="#f9f8f5">
@@ -20,8 +20,8 @@
     </g>
   </defs>
   <g id="logo">
-    <rect width="200" height="200" rx="28" fill="#23409a"/>
-    <rect x="4" y="4" width="192" height="192" rx="24" fill="none" stroke-width="8" style="stroke: var(--rim, #23409a)"/>
+    <rect width="200" height="200" rx="28" fill="#1a5c38"/>
+    <rect x="4" y="4" width="192" height="192" rx="24" fill="none" stroke-width="8" style="stroke: var(--rim, #1a5c38)"/>
     <g clip-path="url(#field)">
       <use href="#row"/>
       <use href="#row" y="14"/>
@@ -38,6 +38,6 @@
       <use href="#row" y="168"/>
     </g>
     <rect x="9" y="9" width="182" height="182" rx="20" fill="none" stroke="#f9f8f5" stroke-width="2.5"/>
-    <path fill="#e3b341" stroke="#23409a" stroke-width="12" stroke-linejoin="round" paint-order="stroke" d="M50.0 160.0V157.1L65.1 149.6V50.3L50.0 42.8V39.9H144.9V71.4H142.0L129.5 49.9H87.8V93.0H117.1L126.9 77.6H129.8V118.1H126.9L117.1 103.0H87.8V150.0H134.0L147.1 124.5H150.0V160.0Z"/>
+    <path fill="#e3b341" stroke="#1a5c38" stroke-width="12" stroke-linejoin="round" paint-order="stroke" d="M37.9 160.0V157.1L53.0 149.6V50.3L37.9 42.8V39.9H96.3Q117.2 39.9 131.9 47.0Q146.5 54.1 154.3 66.5Q162.0 78.8 162.0 94.5Q162.0 108.7 157.0 120.6Q152.0 132.5 143.0 141.4Q134.0 150.2 121.7 155.1Q109.4 160.0 95.0 160.0ZM90.1 49.9H75.7V150.0H92.9Q107.2 150.0 117.3 143.9Q127.4 137.8 132.8 126.6Q138.2 115.4 138.2 100.1Q138.2 77.2 125.9 63.6Q113.6 49.9 90.1 49.9Z"/>
   </g>
 </svg>

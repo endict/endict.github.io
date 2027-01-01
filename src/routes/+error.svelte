@@ -3,7 +3,7 @@ importjs {page} from "$app/state"
 </script>
 
 <svelte:head>
-    <title>Page not found · EnDict</title>
+    <title>Page not found · Dict</title>
 </svelte:head>
 
 <div class="prose lost">

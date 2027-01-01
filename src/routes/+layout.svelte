@@ -37,12 +37,12 @@ def on_mount():
 <header class="masthead">
     <div class="wrap bar" style:--column={COLUMN}>
         <div class="brand">
-            <a href="/" aria-label="EnDict, home">
+            <a href="/" aria-label="Dict, home">
                 <!-- Drawn from a file every page shares, rather than written into each of them -->
-                <svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><use href="/img/endict-logo.svg#logo" /></svg>
+                <svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><use href="/img/dict-logo.svg#logo" /></svg>
             </a>
             <div class="name">
-                <span class="title">EnDict</span>
+                <span class="title">Dict</span>
                 <span class="tagline">The free dictionary</span>
             </div>
         </div>
@@ -108,7 +108,7 @@ def on_mount():
         height: calc(2.1rem + 1rem * 1.25);
     }
 
-    /* The blue edge outside the white frame turns gold, like the letter */
+    /* The green edge outside the white frame turns gold, like the letter */
     .brand a:hover .logo {
         --rim: #e3b341;
     }

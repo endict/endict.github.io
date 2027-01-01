@@ -1,6 +1,6 @@
 {
-  "name": "EnDict",
-  "short_name": "EnDict",
+  "name": "Dict",
+  "short_name": "Dict",
   "description": "The free English dictionary, without ads.",
   "lang": "en",
   "start_url": "/",
@@ -9,9 +9,9 @@
   "background_color": "#f9f8f5",
   "theme_color": "#f9f8f5",
   "icons": [
-    { "src": "img/endict.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "img/endict-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "img/endict-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "img/endict-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "img/dict.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "img/dict-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/dict-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/dict-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

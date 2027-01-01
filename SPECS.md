@@ -1,6 +1,6 @@
-# What EnDict adds to its sources
+# What Dict adds to its sources
 
-EnDict starts from the extraction of the English Wiktionary made by
+Dict starts from the extraction of the English Wiktionary made by
 [kaikki.org](https://kaikki.org) (wiktextract). It mends what the extraction spoils, then edits
 the Wiktionary as a paper dictionary. This document lists these improvements; the README
 describes the format of the data.
@@ -42,7 +42,7 @@ describes the format of the data.
 
 - **The first paragraph only**: the Wiktionary goes on with discussions and lists of cognates
   (cat: two pages of them).
-- **The words it cites are linked**, when EnDict holds them.
+- **The words it cites are linked**, when Dict holds them.
 
 ### Examples
 
@@ -55,7 +55,7 @@ describes the format of the data.
 
 ### Links and text
 
-- **Links only to EnDict's words**, as a paper dictionary only sends to its own entries: a
+- **Links only to Dict's words**, as a paper dictionary only sends to its own entries: a
   synonym, a derived or related term without an article stays written, in grey, without a link.
 - **The neighbouring words**, at the top of an article, name only common words, without phrases
   or the same word with other capitals.
@@ -68,7 +68,7 @@ describes the format of the data.
 
 - **The etymology tree.** kaikki writes the text of the Wiktionary's tree template before the
   etymology (“Etymology tree Proto-Germanic *kattuz Proto-West Germanic *kattu Old English catt
-  Middle English cat English cat From Middle English cat…”): EnDict removes it.
+  Middle English cat English cat From Middle English cat…”): Dict removes it.
 - **Leftovers in lists.** Synonyms and derived terms such as “pantherine[Pantherinae”, “See
   Thesaurus:yay” or “Idioms:” are dropped, and so are the synonyms kaikki copies from a Thesaurus
   page, which the entry does not show.

@@ -6,9 +6,9 @@ DESCRIPTION = "The free English dictionary, every word and every sense, from the
 </script>
 
 <svelte:head>
-    <title>EnDict · The free English dictionary</title>
+    <title>Dict · The free English dictionary</title>
     <meta name="description" content={DESCRIPTION} />
-    <meta property="og:title" content="EnDict" />
+    <meta property="og:title" content="Dict" />
     <meta property="og:url" content="https://endict.github.io" />
     <meta property="og:description" content={DESCRIPTION} />
 </svelte:head>
@@ -16,15 +16,15 @@ DESCRIPTION = "The free English dictionary, every word and every sense, from the
 <!-- The site says what it is in its own typography: as one of its entries -->
 <section class="home" lang="en">
     <h1 class="lemma">
-        <span class="headword">EnDict</span>
-        <span class="phon">/ˈɛn.dɪkt/</span>
+        <span class="headword">Dict</span>
+        <span class="phon">/dɪkt/</span>
         <span class="pos">n.</span>
-        <span class="etymology">— Blend of English and dictionary.</span>
+        <span class="etymology">— Clipping of dictionary.</span>
     </h1>
     <p class="sense">
-        <span class="label">informal</span> An English <a class="word" href={endict.href("dictionary")}>dictionary</a>.
+        <span class="label">informal</span> <a class="word" href={endict.href("dictionary")}>Dictionary</a>.
         <span class="diamond">◆</span>
-        <i>EnDict, every English word and every sense!</i>
+        <i>Dict, every English word and every sense!</i>
     </p>
     <div class="find"><Search big autofocus /></div>
     <p class="count">

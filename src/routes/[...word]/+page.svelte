@@ -17,7 +17,7 @@ description => next((sense["d"] for entry in data.get("entries") or [] for sense
 </script>
 
 <svelte:head>
-    <title>{word[:1].upper() + word[1:] + ", definition" if data.get("entries") else word} · EnDict</title>
+    <title>{word[:1].upper() + word[1:] + ", definition" if data.get("entries") else word} · Dict</title>
     <meta name="description" content={description} />
     <meta property="og:description" content={description} />
 </svelte:head>
