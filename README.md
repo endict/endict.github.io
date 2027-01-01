@@ -1,4 +1,4 @@
-# [Dict](https://endict.github.io)
+# [Dict](https://endict.app)
 
 The free English dictionary, every word and every sense, from the Wiktionary.
 
@@ -8,8 +8,8 @@ The free English dictionary, every word and every sense, from the Wiktionary.
 
 The site is written in Python with [Svelthon](https://svelthon.dev), Svelte components written
 in Python, and served as static files. It is the English sibling of
-[Dico](https://dico.forge.apps.education.fr), the free French dictionary, and of
-[Diccio](https://diccio.github.io), the Spanish one.
+[Dico](https://dicofr.app), the free French dictionary, and of
+[Diccio](https://diccio.app), the Spanish one.
 
 What Dict adds to the Wiktionary and fixes in its extraction by kaikki is listed in
 [SPECS.md](SPECS.md).

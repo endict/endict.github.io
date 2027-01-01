@@ -1,4 +1,4 @@
-# Builds the static site and publishes it on https://endict.github.io (GitHub Pages)
+# Builds the static site and publishes it on https://endict.app (GitHub Pages)
 name: Deploy
 
 on:

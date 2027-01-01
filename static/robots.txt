@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://endict.github.io/sitemap.xml
+Sitemap: https://endict.app/sitemap.xml

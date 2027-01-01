@@ -44,8 +44,8 @@ DESCRIPTION = "Dict, a free English dictionary without ads, made from the Wiktio
 
     <h2>History</h2>
     <p>
-        Dict is the English sibling of <a href="https://dico.forge.apps.education.fr" target="_blank" rel="noopener">Dico</a>,
-        the free French dictionary, and of <a href="https://diccio.github.io" target="_blank" rel="noopener">Diccio</a>,
+        Dict is the English sibling of <a href="https://dicofr.app" target="_blank" rel="noopener">Dico</a>,
+        the free French dictionary, and of <a href="https://diccio.app" target="_blank" rel="noopener">Diccio</a>,
         the Spanish one. It is developed with the
         <a href="https://svelthon.dev" target="_blank" rel="noopener">Svelthon</a> framework.
     </p>

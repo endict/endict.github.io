@@ -9,7 +9,7 @@ DESCRIPTION = "The free English dictionary, every word and every sense, from the
     <title>Dict · The free English dictionary</title>
     <meta name="description" content={DESCRIPTION} />
     <meta property="og:title" content="Dict" />
-    <meta property="og:url" content="https://endict.github.io" />
+    <meta property="og:url" content="https://endict.app" />
     <meta property="og:description" content={DESCRIPTION} />
 </svelte:head>
 
